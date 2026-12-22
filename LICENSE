@@ -1,0 +1,37 @@
+MIT License
+
+Copyright (c) 2026 ChataiPro API 推广页 (independent promo page contributors)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+Scope note / 适用范围说明
+
+This MIT license covers the original page source code, styles, scripts, and
+original illustrations in this repository (index.html, assets/css, assets/js,
+assets/img, scripts, and QA tooling). It does not grant rights to third-party
+names, trademarks, or to the products and services mentioned on the page
+(ChataiPro, Sub2API, Qwen, DeepSeek and other names belong to their respective
+owners). This repository is an independent user-made promotional page and is
+not official ChataiPro / Sub2API documentation.
+
+本 MIT 许可覆盖本仓库中的原创页面代码、样式、脚本与原创图形；不包含或授予
+第三方名称、商标或页面所提及产品与服务的权利。本页为独立用户制作的推广页，
+并非 ChataiPro / Sub2API 的官方文档。
