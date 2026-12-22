@@ -114,7 +114,9 @@ for (const word of ['加密', '隐私', '试用', '赠送', '稳定']) {
 const hrefs = [...html.matchAll(/href="([^"]+)"/g)].map((m) => decode(m[1]));
 const registerHrefs = hrefs.filter((h) => h === REGISTER);
 assert(registerHrefs.length >= 6, `注册链接数量不足：${registerHrefs.length}`);
-const rawRegisterCount = (html.match(new RegExp(REGISTER.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g')) || []).length;
+// JSON-LD carries the registration URL as metadata, not as a visible link.
+const htmlWithoutScripts = html.replace(/<script[\s\S]*?<\/script>/gi, ' ');
+const rawRegisterCount = (htmlWithoutScripts.match(new RegExp(REGISTER.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g')) || []).length;
 assert(rawRegisterCount === registerHrefs.length, '存在非 href 的注册链接？请人工检查');
 assert(!/href="https:\/\/api\.chataipro\.ccwu\.cc\/?(login)?[^"]*"[^>]*>\s*注册/.test(html), '注册按钮不应指向登录页');
 
