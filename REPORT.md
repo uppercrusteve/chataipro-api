@@ -1,4 +1,4 @@
-﻿# REPORT · ChataiPro API 推广页交付与上线报告
+# REPORT · ChataiPro API 推广页交付与上线报告
 
 - **交付/核验时间**：2026-12-22（Asia/Shanghai）
 - **线上地址**：<https://uppercrusteve.github.io/chataipro-api/>（HTTPS，HTTP 200）
@@ -92,7 +92,7 @@
 - 首次 run `51027666933` attempt 1：`Guard copy and links`、`Stage static site` 成功；`Configure Pages` 失败（`Get Pages site failed … Not Found`）——原因是 workflow 启动早于通过 API 启用 Pages（`POST /repos/uppercrusteve/chataipro-api/pages {"build_type":"workflow"}`）。
 - 启用 Pages（Source: GitHub Actions）后对同一 run 执行 `rerun-failed-jobs` → **attempt 2 全绿**（build + deploy，环境 github-pages）；线上 URL 随即 200。
 - 文档/QA 追加提交后，workflow 再次触发并成功（见 GitHub Actions 最新 run；部署产物不变）。
-- workflow 权限仅 `contents: read`、`pages: write`、`id-token: write`；仅 `main` push 与 `workflow_dispatch`；`concurrency: pages`；部署包只含 `index.html`、`assets/`、`robots.txt`、`.nojekyll`。
+- workflow 权限仅 `contents: read`、`pages: write`、`id-token: write`；仅 `main` push 与 `workflow_dispatch`；`concurrency: pages`；部署包含 `index.html`、`assets/`、`robots.txt`、`sitemap.xml`、IndexNow 密钥验证文件与 `.nojekyll`。
 
 ## 6. 未验证项与残余风险
 
@@ -107,3 +107,11 @@
 ## 7. 结论
 
 **DONE / PASS**：首页已真实上线于 <https://uppercrusteve.github.io/chataipro-api/>，7 个注册链接指向真实 `/register`、邮箱 `uppercrusteve@gmail.com` 与充值咨询 `mailto` 可核验；Qwen4 免费引流与付费 Uncensored 取向 DeepSeek V4 Flash（无自助充值、邮件联系）区分清晰；本地与线上 Playwright QA 均为 0 failures。
+
+## 8. Lead 追加：主页入口、搜索与索引（18:23–19:04）
+
+- 个人主页 `uppercrusteve/uppercrusteve` 首屏在 hero 下新增推广块（commit `0ee18e2`）：**Qwen4 免费体验**为钩子，同时写明**不是全站免费**、付费主推 Uncensored 取向 DeepSeek V4 Flash、无自助充值、必须邮件 `uppercrusteve@gmail.com`；包含注册、邮件咨询和推广页三个入口。已读取远端 raw README 验证上线。
+- 推广页追加 SEO：canonical 已有；新增 JSON-LD `WebPage/Service/Offer/RegisterAction`（CSP 用 `sha256-HalHPHLOdu5kVf2/kdgCl23ZvF239kO5lYDkk5WnAPc=` 放行，Playwright 复测 0 console error、390px 无溢出）；新增 `robots.txt`、`sitemap.xml`、IndexNow 验证文件。修复 Pages 产物未复制这些根文件的问题并部署（commit `0c19ffa`，Pages run success），线上三者均 HTTP 200 且 robots 正确声明 sitemap。
+- IndexNow 已向 `api.indexnow.org/indexnow`（HTTP 202 Accepted）和 `www.bing.com/indexnow`（HTTP 200）提交 `https://uppercrusteve.github.io/chataipro-api/`；这是收录通知，不保证收录排名或流量。
+- 仓库补充 topics：`ai-api,ai-tools,api-gateway,deepseek,deepseek-v4-flash,qwen4,uncensored-ai,chataipro`；homepage 为推广页；当前 public，0★/0F（新站，尚无自然增长）。
+- 口径仍未改变：Qwen4 免费范围、DeepSeek V4 Flash 实际可用性与资费未注册实测；推广文案全部保留“以站内说明/站长邮件为准”，不承诺结果。
