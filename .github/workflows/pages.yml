@@ -1,4 +1,4 @@
-﻿name: Deploy GitHub Pages
+name: Deploy GitHub Pages
 
 on:
   push:
@@ -34,7 +34,9 @@ jobs:
           mkdir -p _site
           cp index.html _site/index.html
           cp -r assets _site/assets
-          cp assets/robots.txt _site/robots.txt
+          cp robots.txt _site/robots.txt
+          cp sitemap.xml _site/sitemap.xml
+          cp 356aea56459876bff6615e051d62bc08.txt _site/356aea56459876bff6615e051d62bc08.txt
           touch _site/.nojekyll
 
       - name: Configure Pages
